@@ -1,0 +1,13 @@
+services:
+  django:
+    container_name: promptflow
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ec2-promptflow:v1.0
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+    env_file:
+      - .env
